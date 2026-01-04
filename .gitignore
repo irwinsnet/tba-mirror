@@ -1,0 +1,16 @@
+.vscode
+**/auth.py
+**/auth.toml
+tests/output
+mirror
+
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
