@@ -90,7 +90,7 @@ mirror_path = pathlib.Path.cwd() / "mirror"
 Create a mirror object. We'll use the mirror object to get data from TBA. We need to pass the path to our mirror folder and our TBA authorization key to the initialization function.
 
 ```python
-mirror = lib.Mirror(mirror_path, tba_key)
+mirror = tba_mirror.Mirror(mirror_path, tba_key)
 ```
 
 ## Step 6: Get Data from TBA
