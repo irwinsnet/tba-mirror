@@ -33,7 +33,7 @@ def test_paths(empty_folder: pathlib.Path) -> None:
         "districts/2024",
         "event/2025wasno"
     ]:
-        assert isinstance(mirror.route_to_path(route), pathlib.Path)
+        assert isinstance(mirror._route_to_path(route), pathlib.Path)
 
 
 def test_download(empty_folder: pathlib.Path, tba_key: str) -> None:
@@ -44,7 +44,7 @@ def test_download(empty_folder: pathlib.Path, tba_key: str) -> None:
     # Act
     data = mirror.get(route)
     assert isinstance(data, list)
-    assert mirror.is_downloaded(route)
+    assert mirror._is_downloaded(route)
 
 
 def test_retrieve(empty_folder: pathlib.Path, tba_key: str) -> None:
@@ -54,11 +54,12 @@ def test_retrieve(empty_folder: pathlib.Path, tba_key: str) -> None:
     route = "districts/2025"
     mirror.get(route)
     # Act
-    data = mirror.retrieve(route)
+    data = mirror._retrieve(route)
     assert isinstance(data, list)
 
 
 def test_mirror(tba_key: str) -> None:
     """Run a test."""
-    mirror = lib.Mirror(pathlib.Path(r"C:\Users\stacy\analytics\tbam\mirror"), tba_key)
+    mirror = lib.Mirror(pathlib.Path(r"C:\Users\stacy\analytics\tba\mirror"), tba_key)
+    print()
     rich.print(mirror.get("districts/2025"))
