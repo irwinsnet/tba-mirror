@@ -284,7 +284,7 @@ TBA-Mirror stores all data as JSON text files.
   competition that occurred during week 1 of 2026. The key for this competition
   is *2026wabon*. You call `mirror.get("/event/2026wabon/matches")`.
 * The matches data is now stored at
-  "C:\Users\yoda\analytics\mirror\event\2026wabon\matches.json"
+  "C:\Users\yoda\mirror\event\2026wabon\matches.json"
 
 Do you see that pattern? The filesystem path matches the endpoint. Every
 section of the endpoint (every bit between slashes) corresponds to a folder,
