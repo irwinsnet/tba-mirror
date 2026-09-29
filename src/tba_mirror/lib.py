@@ -11,7 +11,7 @@ class MirrorError(Exception):
 
 
 class Mirror:
-    """Create a local mirror of Blue Alliance's dataset."""
+    """Create a local mirror of the Blue Alliance's dataset."""
 
     path: pathlib.Path
     """Path to mirror's root folder."""
@@ -19,7 +19,7 @@ class Mirror:
     """Blue Alliance API authorization key."""
 
     def __init__(self, path: pathlib.Path, tba_key: Optional[str] = None) -> None:
-        """Create a TBA Mirror for caching TBA Read API results.
+        """Create or connect to a TBA Mirror for caching TBA Read API results.
         
         Use this method to create a new empty mirror, or to connect to an
         existing mirror.
@@ -27,7 +27,6 @@ class Mirror:
         Args:
             path: The filesystem path to the mirror folder.
             tba_key: Your TBA Authorization key.
-        
         """
         if not path.is_absolute():
             path = (pathlib.Path.cwd() / path).resolve()
@@ -74,8 +73,9 @@ class Mirror:
         
         Args:
             endpoint: The endpoint formatted per the TBA Read API docs at
-                https://www.thebluealliance.com/apidocs/v3
-            force_download: Redownload from the TBA API if True, event if the
+                https://www.thebluealliance.com/apidocs/v3. The forward slash at
+                the start of the endpoint is optional.
+            force_download: Redownload from the TBA API if True, even if the
                 data has already been downloaded. Defaults to False.
             verify_download: Ask before downloading from TBA if True. Defaults
                 to False.

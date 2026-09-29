@@ -30,7 +30,7 @@ TBA-Mirror won't check for updated data unless you specifically tell it to.
 ## TBA-Mirror QuickStart
 
 ### Step 1: Install TBA-Mirror
-1. Create a virtual Python environment
+1. Create a virtual Python environment.
 ```bash
 # Using uv (recommended)
 uv venv
@@ -38,9 +38,32 @@ uv venv
 # Using Python
 python -m venv .venv
 ```
-2. 
 
-### Step 1: Imports
+2. Activate the environment.
+```bash
+# Windows
+.venv\Scripts\activate
+
+# Mac and Linux
+source .venv/bin/activate
+```
+
+3. Download the TBA-Mirror wheel file from
+https://github.com/irwinsnet/tba-mirror/blob/main/dist/tba_mirror-0.1.0-py3-none-any.whl.
+The wheel file contains the entire TBA-Mirror Python package and instructions on
+how to install its dependencies.
+
+4. Install the wheel file into your environment. Adjust the file paths to
+account for where you saved the wheel file on your computer.
+```bash
+# Using uv
+uv pip install path/to/downloaded/tba_mirror-0.1.0-py3-none-any.whl
+
+# Using pip
+pip install path/to/downloaded/tba_mirror-0.1.0-py3-none-any.whl
+```
+
+### Step 2: Imports
 
 Import the `tba_mirror` package.
 
@@ -48,7 +71,7 @@ Import the `tba_mirror` package.
 import tba_mirror
 ```
 
-### Step 2: Authorization
+### Step 3: Authorization
 
 You'll need to provide your own TBA _Read API_ authorization key. In this
 example, we are storing the key as a string in a Python module named `auth.py`.
@@ -111,7 +134,7 @@ mirror = tba_mirror.Mirror(mirror_path, tba_key)
 ```python
 mirror.get("/districts/2026")
 ```
-
+The `.get` method will produce the following output:
 ```python
 [
   {
@@ -137,6 +160,13 @@ mirror.get("/districts/2026")
   ...
 ]
 ```
+TBA-Mirror downloaded this data from the TBA website (assuming this is the first
+time you've requested the `/districts/2026` endpoint). TBA-Mirror ALSO saved the
+JSON data in a text file inside the *mirror* folder. If you were to call
+`mirror.get("/districts/2026")` again, TBA-Mirror would skip the download and
+retrieve the data from this file. You could force TAB-Mirror to re-download the
+data by setting the `get` methods `force_download` argument to `True`.
+
 ## Understanding TBA Read API Endpoints
 
 ### Endpoints
@@ -248,7 +278,7 @@ Theses method signatures and docstring will tell you waht you need to know.
 
 ```python
     def __init__(self, path: pathlib.Path, tba_key: Optional[str] = None) -> None:
-        """Create a TBA Mirror for caching TBA Read API results.
+        """Create or connect to a TBA Mirror for caching TBA Read API results.
         
         Use this method to create a new empty mirror, or to connect to an
         existing mirror.
@@ -256,7 +286,6 @@ Theses method signatures and docstring will tell you waht you need to know.
         Args:
             path: The filesystem path to the mirror folder.
             tba_key: Your TBA Authorization key.
-        
         """
 ```
 
@@ -273,8 +302,9 @@ Theses method signatures and docstring will tell you waht you need to know.
         
         Args:
             endpoint: The endpoint formatted per the TBA Read API docs at
-                https://www.thebluealliance.com/apidocs/v3
-            force_download: Redownload from the TBA API if True, event if the
+                https://www.thebluealliance.com/apidocs/v3. The forward slash at
+                the start of the endpoint is optional.
+            force_download: Redownload from the TBA API if True, even if the
                 data has already been downloaded. Defaults to False.
             verify_download: Ask before downloading from TBA if True. Defaults
                 to False.
@@ -291,18 +321,17 @@ TBA-Mirror stores all data as JSON text files.
 * Let's suppose you are green and
   about 900 years old. Then your user folder on Windows is probably
   `C:\Users\yoda`.
-* Suppose you decide to put your mirror in your user folder at
-  `C:\Users\yoda\mirror`.
-* Suppose you want to get the match results for the PNW district's Bonney Lake
+* You decide to put your mirror in your user folder at `C:\Users\yoda\mirror`.
+* You want to get the match results for the PNW district's Bonney Lake
   competition that occurred during week 1 of 2026. The key for this competition
   is *2026wabon*. You call `mirror.get("/event/2026wabon/matches")`.
-* The matches data is now stored at
-  "C:\Users\yoda\mirror\event\2026wabon\matches.json"
+* The matche data is now stored at
+  `C:\Users\yoda\mirror\event\2026wabon\matches.json`
 
 Do you see that pattern? The filesystem path matches the endpoint. Every
-section of the endpoint (every bit between slashes) corresponds to a folder,
-except for the last part part of the endpoint, which corresponds to a file name.
-So every possible endpoint corresponds to one and only one file in your mirror.
+segment of the endpoint (every bit between slashes) corresponds to a folder,
+except for the last part of the endpoint, which corresponds to a file name.
+Every possible endpoint corresponds to one and only one file in your mirror.
 When you call `get`, TBA-Mirror just looks to see if there is a file at the
 corresponding path. If so, it opens the file and gives you the content. If not,
-it downloads data from TBA.
+it downloads the data from TBA.

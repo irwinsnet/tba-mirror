@@ -1,7 +1,7 @@
 [project]
 name = "tba-mirror"
 version = "0.1.0"
-description = "Add your description here"
+description = "Cache data from The Blue Alliance Read API on your local file system."
 readme = "README.md"
 authors = [
     { name = "Stacy Irwin", email = "stacy.k.irwin@gmail.com" }
