@@ -2,6 +2,8 @@
 Stacy Irwin  
 13 March 2026
 
+Updated: 29 September 2026
+
 TBA-Mirror is a Python package that helps you work with data from *The Blue Alliance*
 Read API. Here are some of the things TBA-Mirror does:
 
@@ -19,13 +21,24 @@ TBA-Mirror is great for when you are creating complex charts or data
 aggregations from TBA data. Instead of re-downloading the data from the
 internet every time you revise your data pipeline, TBA-Mirror just gets the data
 from disk. This speeds up your application and reduces the load on the TBA
-application.
+website.
 
 Be careful if you are using TBA-Mirror for competitions that are in progress.
 Data for in-progress events is continually updated throughout the competition.
 TBA-Mirror won't check for updated data unless you specifically tell it to.
 
 ## TBA-Mirror QuickStart
+
+### Step 1: Install TBA-Mirror
+1. Create a virtual Python environment
+```bash
+# Using uv (recommended)
+uv venv
+
+# Using Python
+python -m venv .venv
+```
+2. 
 
 ### Step 1: Imports
 
